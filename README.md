@@ -1,6 +1,6 @@
 # Karot
 
-Un site web où un enfant gagne du temps de loisir en faisant des corvées. L'enfant pointe, un parent valide, le compteur monte.
+Un site web où un enfant gagne du temps de loisir en accomplissant des missions. L'enfant pointe, un parent valide, le compteur monte.
 
 ## Essayer sur son ordinateur
 

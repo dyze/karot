@@ -7,10 +7,10 @@ Format : [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Comptes parents et enfants, avec installation protégée par un code.
-- Pointage des corvées, et corvées proposées par l'enfant puis réutilisables.
+- Pointage des missions, et missions proposées par l'enfant puis réutilisables.
 - Validation ou refus par un parent, avec un mot d'explication.
 - Compteur de temps de loisir, déduction, remise à zéro et historique.
-- Tableau des temps modifiable, avec 20 corvées de départ.
+- Tableau des temps modifiable, avec 20 missions de départ.
 - Notification des parents par e-mail et dans le site.
 - Stockage en fichiers JSON avec copie quotidienne.
 - Service systemd et configuration Caddy.

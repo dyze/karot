@@ -38,7 +38,7 @@ export default async function Famille() {
   );
   return (
     <main>
-      <header className="titre"><div><h1>{d.famille.nom ? `Famille ${d.famille.nom}` : "La famille"}</h1><p>Chacun son compte, chacun ses corvées.</p></div></header>
+      <header className="titre"><div><h1>{d.famille.nom ? `Famille ${d.famille.nom}` : "La famille"}</h1><p>Chacun son compte, chacun ses missions.</p></div></header>
       <div className="contenu">
         <section className="carte"><h2>Comptes</h2><ul className="lignes">{d.utilisateurs.map(compte)}</ul></section>
         <div className="grille">

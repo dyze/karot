@@ -4,7 +4,7 @@ import type { Donnees } from "@/lib/types";
 
 const STATUT = { attente: "En attente", validee: "Validée", refusee: "Refusée" } as const;
 
-/** Corvées, déductions et remises à zéro d'un enfant, les plus récentes d'abord. */
+/** Missions, déductions et remises à zéro d'un enfant, les plus récentes d'abord. */
 export function Historique({ d, enfantId }: { d: Donnees; enfantId: string }) {
   const nom = (id: string | null) => d.utilisateurs.find((u) => u.id === id)?.nom ?? "un parent";
   const lignes = [

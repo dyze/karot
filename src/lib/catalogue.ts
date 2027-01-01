@@ -14,7 +14,7 @@ const LIGNES: [domaine: string, nom: string, minutes: number, blague: string][] 
   ["Linge", "Lancer une lessive", 15, "Sans tout teindre en rose"],
   ["Linge", "Étendre une lessive", 15, "Le sèche-linge humain, c’est toi"],
   ["Linge", "Plier et ranger le linge", 20, "Retrouve la deuxième chaussette"],
-  ["Maison", "Sortir les poubelles et le tri", 10, "Mission odorante"],
+  ["Maison", "Sortir les poubelles et le tri", 10, "Opération odorante"],
   ["Maison", "Passer l’aspirateur", 15, "Sous le canapé aussi"],
   ["Maison", "Nettoyer la salle de bain", 30, "Courage, soldat"],
   ["Maison", "Faire les vitres d’une pièce", 20, "Le monde extérieur existe"],

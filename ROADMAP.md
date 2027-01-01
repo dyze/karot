@@ -9,5 +9,5 @@
 
 - Notifications push sur téléphone
 - Photo comme preuve
-- Corvées planifiées
+- Missions planifiées
 - Minuteur de loisir

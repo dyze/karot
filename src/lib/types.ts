@@ -19,7 +19,7 @@ export type Corvee = {
   nom: string;
   domaine: string;
   blague: string;
-  /** Null tant qu'un parent n'a pas fixé le temps d'une corvée proposée. */
+  /** Null tant qu'un parent n'a pas fixé le temps d'une mission proposée. */
   minutes: number | null;
   active: boolean;
   statut: StatutCorvee;
@@ -32,9 +32,9 @@ export type Pointage = {
   id: string;
   enfantId: string;
   corveeId: string;
-  /** Jour de la corvée, AAAA-MM-JJ. */
+  /** Jour de la mission, AAAA-MM-JJ. */
   jour: string;
-  /** Temps figé au pointage. Null pour une corvée proposée, jusqu'à la validation. */
+  /** Temps figé au pointage. Null pour une mission proposée, jusqu'à la validation. */
   minutes: number | null;
   statut: StatutPointage;
   creeLe: string;

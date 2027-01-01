@@ -6,7 +6,7 @@ import { DOMAINES } from "@/lib/catalogue";
 import { duree, jourLocal, veille } from "@/lib/temps";
 import { pointer, proposer } from "../../actions";
 
-export const metadata: Metadata = { title: "J’ai fait une corvée" };
+export const metadata: Metadata = { title: "J’ai fait une mission" };
 
 export default async function ChoixCorvee() {
   const { d } = await acces("enfant");
@@ -46,12 +46,12 @@ export default async function ChoixCorvee() {
           <div className="pied"><button className="principal">C’est fait</button></div>
         </Formulaire>
         <section id="autre" className="carte">
-          <h2>Autre corvée</h2>
+          <h2>Autre mission</h2>
           <p>Tes parents fixeront le temps gagné. Si c’est validé, elle rejoint la liste.</p>
           <Formulaire action={proposer} className="pile">
             <label>Qu’est-ce que tu as fait ?<input name="nom" maxLength={80} required placeholder="Ex. dompter le tas de chaussettes" /></label>
             {jours}
-            <button>Proposer cette corvée</button>
+            <button>Proposer cette mission</button>
           </Formulaire>
         </section>
       </div>

@@ -98,7 +98,7 @@ export async function seDeconnecter() {
 export async function pointer(_: Etat, f: FormData): Promise<Etat> {
   const r = await tenter(async () => {
     const id = lire(f, "corveeId");
-    if (!id) throw new k.ErreurMetier("Choisis d’abord une corvée.");
+    if (!id) throw new k.ErreurMetier("Choisis d’abord une mission.");
     await agir("enfant", (d, moi) => k.pointer(d, moi, id, lire(f, "jour")));
     return {};
   });
@@ -155,10 +155,10 @@ export async function repondre(_: Etat, f: FormData): Promise<Etat> {
   return enParent((d, moi) => {
     if (lire(f, "reponse") === "refuser") {
       k.refuser(d, moi, id, lire(f, "mot"));
-      return "Corvée refusée.";
+      return "Mission refusée.";
     }
     k.valider(d, moi, id, f.has("minutes") ? entier(f, "minutes") : null);
-    return "Corvée validée.";
+    return "Mission validée.";
   });
 }
 
@@ -178,7 +178,7 @@ export async function enregistrerCorvee(_: Etat, f: FormData): Promise<Etat> {
   return enParent((d, moi) => {
     const id = lire(f, "corveeId") || null;
     k.enregistrerCorvee(d, moi, id, { nom: lire(f, "nom"), domaine: lire(f, "domaine"), minutes: entier(f, "minutes"), active: id === null || f.has("active") });
-    return id ? "Enregistré." : "Corvée ajoutée.";
+    return id ? "Enregistré." : "Mission ajoutée.";
   });
 }
 

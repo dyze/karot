@@ -18,8 +18,8 @@ export async function annoncerAuxParents(destinataires: string[], enfant: string
     await transport.sendMail({
       from: KAROT_SMTP_EXPEDITEUR,
       to: destinataires,
-      subject: `${enfant} a ${n === 1 ? "une corvée" : `${n} corvées`} à faire valider`,
-      text: [`${enfant} pense avoir fini ses corvées :`, "", ...lignes, "", `Pour vérifier et valider : ${new URL("/parent", KAROT_URL)}`, "", "Karot, la carotte qui ne juge pas (mais qui note)."].join("\n"),
+      subject: `${enfant} a ${n === 1 ? "une mission" : `${n} missions`} à faire valider`,
+      text: [`${enfant} pense avoir fini ses missions :`, "", ...lignes, "", `Pour vérifier et valider : ${new URL("/parent", KAROT_URL)}`, "", "Karot, la carotte qui ne juge pas (mais qui note)."].join("\n"),
     });
     return true;
   } catch (e) {

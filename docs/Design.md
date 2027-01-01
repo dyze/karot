@@ -1,6 +1,6 @@
 # Karot : design
 
-Un enfant gagne du temps de loisir en faisant des corvées. Il pointe ce qu'il a fait, un parent valide, et le temps s'ajoute à son compteur.
+Un enfant gagne du temps de loisir en accomplissant des missions. Il pointe ce qu'il a fait, un parent valide, et le temps s'ajoute à son compteur.
 
 ## Objectifs
 
@@ -14,12 +14,12 @@ Un enfant gagne du temps de loisir en faisant des corvées. Il pointe ce qu'il a
 - Serveur de base de données.
 - Plafond de temps gagné, punitions ou temps négatif.
 
-## Parcours d'une corvée
+## Parcours d'une mission
 
 ```mermaid
 flowchart LR
   A[L'enfant pointe] --> B[En attente]
-  P[L'enfant propose une corvée] --> B
+  P[L'enfant propose une mission] --> B
   B --> C{Un parent répond}
   C -- valide --> D[Temps ajouté]
   C -- refuse --> E[Refusée, sans perte de temps]
@@ -30,15 +30,15 @@ flowchart LR
 
 | Sujet | Règle |
 | --- | --- |
-| Date | Une corvée se pointe pour aujourd'hui ou hier. |
+| Date | Une mission se pointe pour aujourd'hui ou hier. |
 | Annulation | L'enfant peut annuler tant qu'aucun parent n'a répondu. |
-| Temps figé | Le temps d'une corvée de la liste est celui du moment du pointage. |
-| Corvée proposée | Le parent fixe son temps en la validant. Elle rejoint alors la liste, pour tous les enfants. |
+| Temps figé | Le temps d'une mission de la liste est celui du moment du pointage. |
+| Mission proposée | Le parent fixe son temps en la validant. Elle rejoint alors la liste, pour tous les enfants. |
 | Proposition refusée | Elle ne rejoint pas la liste. |
 | Validation | Le premier parent qui répond décide. |
-| Notification | L'enfant prévient ses parents quand il pense avoir fini, une fois par lot de corvées. |
+| Notification | L'enfant prévient ses parents quand il pense avoir fini, une fois par lot de missions. |
 | Déduction | Jamais plus que le solde. |
-| Remise à zéro | L'historique reste. Les corvées en attente compteront dans le nouveau compteur. |
+| Remise à zéro | L'historique reste. Les missions en attente compteront dans le nouveau compteur. |
 
 ## Architecture
 
@@ -66,9 +66,9 @@ flowchart LR
 | --- | --- |
 | `famille.json` | Nom de la famille |
 | `utilisateurs.json` | Comptes, avec mots de passe et codes hachés |
-| `corvees.json` | Tableau des temps et corvées proposées |
+| `corvees.json` | Tableau des temps et missions proposées |
 | `mouvements.json` | Gains, déductions et remises à zéro |
-| `pointages.json` | Corvées pointées et leur statut |
+| `pointages.json` | Missions pointées et leur statut |
 | `sessions.json` | Connexions ouvertes, valables 60 jours |
 
 - Les opérations passent une par une, dans un seul processus.

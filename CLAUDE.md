@@ -47,6 +47,7 @@ Only those named in `docs/Design.md`. Ask before adding one.
 
 ## Language and tone
 - The site, its docs (except this file) and the names in the code are in French. Commit messages are in English.
+- The site says « mission », never « corvée »; the code and the JSON files still use `corvee`.
 - The child's side speaks to a 14-year-old: informal, short, deadpan. Jokes are about the chores, never about the child. The parents' side is plainer.
 - A joke never replaces information: time and status stay clear.
 

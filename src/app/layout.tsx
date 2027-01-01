@@ -4,7 +4,7 @@ import "@fontsource/bowlby-one/latin.css";
 import "@fontsource-variable/figtree";
 import "./styles.css";
 
-export const metadata: Metadata = { title: { default: "Karot", template: "%s · Karot" }, description: "Des corvées, du temps de loisir." };
+export const metadata: Metadata = { title: { default: "Karot", template: "%s · Karot" }, description: "Des missions, du temps de loisir." };
 // Chaque page dépend des fichiers JSON : rien ne doit être figé à la construction.
 export const dynamic = "force-dynamic";
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#CDBBFF" };

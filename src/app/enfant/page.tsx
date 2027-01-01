@@ -59,7 +59,7 @@ export default async function AccueilEnfant({ searchParams }: { searchParams: Pr
             })}
           </ul>
         </section>
-        <a className="bouton principal" href="/enfant/corvee">J’ai fait une corvée</a>
+        <a className="bouton principal" href="/enfant/mission">J’ai fait une mission</a>
         <Formulaire action={prevenir} className="pile">
           <button disabled={!aSignaler}>Prévenir mes parents</button>
         </Formulaire>

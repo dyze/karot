@@ -47,7 +47,7 @@ test("le temps est figé au pointage", () => {
   assert.equal(k.solde(d, sam.id), 15);
 });
 
-test("une corvée proposée devient réutilisable par tous après validation", () => {
+test("une mission proposée devient réutilisable par tous après validation", () => {
   const p = k.proposer(d, sam, "  Démêler   les câbles ", J, T);
   const c = k.corveeDe(d, p);
   assert.throws(() => k.pointer(d, lea, c.id, J, T), /plus dans la liste/);
@@ -60,7 +60,7 @@ test("une corvée proposée devient réutilisable par tous après validation", (
   assert.equal(k.proposer(d, sam, "DÉMÊLER LES CÂBLES", J, T).corveeId, c.id);
 });
 
-test("une corvée proposée puis refusée ou annulée ne rejoint pas la liste", () => {
+test("une mission proposée puis refusée ou annulée ne rejoint pas la liste", () => {
   const p = k.proposer(d, sam, "Regarder un film", J, T);
   k.refuser(d, parent, p.id, "Bien tenté", T);
   assert.equal(k.corveeDe(d, p).active, false);

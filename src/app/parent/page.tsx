@@ -19,8 +19,8 @@ export default async function AccueilParent() {
     <main>
       <header className="titre">
         <div>
-          <h1>{finis.length > 0 ? `${liste} ${finis.length > 1 ? "disent" : "dit"} avoir fini` : "Le tribunal des corvées"}</h1>
-          <p>{attente.length === 0 ? "Rien à valider. Profitez du calme." : `${attente.length} corvée${attente.length > 1 ? "s" : ""} à vérifier, loupe non fournie.`}</p>
+          <h1>{finis.length > 0 ? `${liste} ${finis.length > 1 ? "disent" : "dit"} avoir fini` : "Le tribunal des missions"}</h1>
+          <p>{attente.length === 0 ? "Rien à valider. Profitez du calme." : `${attente.length} mission${attente.length > 1 ? "s" : ""} à vérifier, loupe non fournie.`}</p>
         </div>
         <Karot taille={84} humeur={attente.length > 0 ? "doute" : "cool"} />
       </header>
@@ -36,7 +36,7 @@ export default async function AccueilParent() {
               {proposee && (
                 <label>Idée de {nom(p.enfantId)}. Temps gagné, en minutes
                   <input name="minutes" type="number" min={1} max={600} defaultValue={15} required />
-                  <small>Une fois validée, cette corvée rejoint la liste.</small>
+                  <small>Une fois validée, cette mission rejoint la liste.</small>
                 </label>
               )}
               <div className="rang">
