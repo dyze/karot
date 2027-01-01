@@ -15,3 +15,4 @@ Format : [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Stockage en fichiers JSON avec copie quotidienne.
 - Service systemd et configuration Caddy.
 - Script de déploiement, avec sauvegarde des données et retour en arrière.
+- Version et commit déployé affichés en bas à droite de chaque page.

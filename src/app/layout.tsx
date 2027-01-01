@@ -10,5 +10,5 @@ export const dynamic = "force-dynamic";
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#CDBBFF" };
 
 export default function Racine({ children }: { children: ReactNode }) {
-  return <html lang="fr"><body>{children}</body></html>;
+  return <html lang="fr"><body>{children}<footer className="version">Version {process.env.KAROT_VERSION}</footer></body></html>;
 }

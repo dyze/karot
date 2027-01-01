@@ -32,6 +32,8 @@ Le script :
 3. revient seul à la version et aux données précédentes si le site ne répond pas ;
 4. ajoute le domaine à Caddy la première fois.
 
+La version affichée en bas à droite du site contient le commit mis en ligne : comparez-le avec `git log -1 --oneline`.
+
 **Premier compte** : ouvrez le site, puis lisez le code d'installation avec `sudo cat /var/lib/karot/code-installation.txt`.
 
 **E-mails** : remplissez les lignes `KAROT_SMTP_…` avec `sudo nano /etc/karot.env`, puis `sudo systemctl restart karot`.

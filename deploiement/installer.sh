@@ -45,7 +45,7 @@ construire() {
   mkdir -p "$version_neuve"
   cp -R "$1/." "$version_neuve"
   chmod -R u=rwX,go=rX "$version_neuve"
-  (cd "$version_neuve" && npm ci --no-audit --no-fund && npm run build)
+  (cd "$version_neuve" && npm ci --no-audit --no-fund && KAROT_COMMIT=$2 npm run build)
   id karot >/dev/null 2>&1 || useradd --system --user-group --shell /usr/sbin/nologin karot
   chown -R karot:karot "$version_neuve/.next"
 }
@@ -155,7 +155,7 @@ deployer() {
   source=$(cd "$(dirname "$0")/.." && pwd)
   verifier_serveur
   version_neuve=$VERSIONS/$MAINTENANT-$commit
-  construire "$source"
+  construire "$source" "$commit"
   creer_configuration "$domaine"
   printf '%s' "$version_en_place" > "$version_neuve/.precedente"
 
