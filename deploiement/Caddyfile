@@ -1,0 +1,5 @@
+# Remplacez par votre nom de domaine. Caddy obtient le certificat HTTPS tout seul.
+votre-domaine.example {
+	encode
+	reverse_proxy 127.0.0.1:3000
+}
