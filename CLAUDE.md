@@ -43,7 +43,7 @@ Only those named in `docs/Design.md`. Ask before adding one.
 - Bump it only when the owner asks. Between releases it ends in `-dev` (`0.1.0-dev`): a release commit drops `-dev`; `<next>-dev` is set only once the release is published, when the owner says so.
 
 ## Repo layout
-`src/`, `tests/`, `docs/`, `deploiement/` (systemd unit, Caddyfile). Do not add top-level folders without asking.
+`src/`, `tests/`, `docs/`, `deploiement/` (deployment scripts, systemd unit, Caddyfile). Do not add top-level folders without asking.
 
 ## Language and tone
 - The site, its docs (except this file) and the names in the code are in French. Commit messages are in English.

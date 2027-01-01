@@ -15,37 +15,37 @@ Ouvrez http://localhost:3000. Le code d'installation demandé est dans `donnees/
 
 ## Installer sur un serveur avec Caddy
 
-Ces commandes conviennent à un serveur Linux avec systemd, Node.js 22.18 ou plus récent dans `/usr/bin/node`, et Caddy.
+Il faut un serveur Linux avec systemd, Node.js 22.18 ou plus récent dans `/usr/bin/node`, Caddy en service, et un accès SSH avec `sudo`.
 
-1. Copiez le code dans `/opt/karot`, puis construisez le site :
+La même commande, lancée depuis votre ordinateur, sert à la première installation et à chaque mise à jour :
 
-   ```sh
-   sudo useradd --system --shell /usr/sbin/nologin karot
-   cd /opt/karot
-   sudo npm ci && sudo npm run build
-   sudo chown -R karot:karot .next
-   ```
+```sh
+node deploiement/deployer.ts identifiant@votre-domaine.example
+```
 
-2. Créez la configuration, puis adaptez-la :
+Ajoutez `--domaine votre-domaine.example` si le nom utilisé en SSH n'est pas celui du site. Seul ce qui est dans un commit est mis en ligne.
 
-   ```sh
-   sudo install -m 600 .env.exemple /etc/karot.env
-   sudo nano /etc/karot.env
-   ```
+Le script :
 
-3. Lancez le service :
+1. construit la nouvelle version à part, pendant que le site continue de tourner ;
+2. arrête le site, sauvegarde les données, puis démarre la nouvelle version ;
+3. revient seul à la version et aux données précédentes si le site ne répond pas ;
+4. ajoute le domaine à Caddy la première fois.
 
-   ```sh
-   sudo cp deploiement/karot.service /etc/systemd/system/
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now karot
-   ```
+**Premier compte** : ouvrez le site, puis lisez le code d'installation avec `sudo cat /var/lib/karot/code-installation.txt`.
 
-4. Ajoutez le contenu de `deploiement/Caddyfile` à `/etc/caddy/Caddyfile` avec votre domaine, puis `sudo systemctl reload caddy`.
+**E-mails** : remplissez les lignes `KAROT_SMTP_…` avec `sudo nano /etc/karot.env`, puis `sudo systemctl restart karot`.
 
-5. Ouvrez le site. Le code d'installation s'affiche avec `sudo cat /var/lib/karot/code-installation.txt`.
+### Revenir en arrière
 
-Pour mettre à jour : remplacez le code, relancez `npm ci`, `npm run build` et le `chown`, puis `sudo systemctl restart karot`.
+| Option à ajouter à la commande | Site | Données |
+| --- | --- | --- |
+| `--revenir` | Version précédente | Gardées telles quelles |
+| `--revenir --avec-donnees` | Version précédente | Celles d'avant la dernière mise à jour |
+
+Avec `--avec-donnees`, ce qui a été saisi depuis la mise à jour disparaît du site. Une copie reste dans `/var/backups/karot`.
+
+Le serveur garde 3 versions et 10 sauvegardes, sur le même disque que le site.
 
 ## Données
 

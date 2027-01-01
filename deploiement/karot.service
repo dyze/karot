@@ -6,7 +6,7 @@ Wants=network-online.target
 [Service]
 User=karot
 Group=karot
-WorkingDirectory=/opt/karot
+WorkingDirectory=/opt/karot/actuelle
 EnvironmentFile=/etc/karot.env
 Environment=NODE_ENV=production
 ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
@@ -18,7 +18,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true
 ProtectSystem=strict
-ReadWritePaths=/opt/karot/.next
+ReadWritePaths=/opt/karot/versions
 
 [Install]
 WantedBy=multi-user.target

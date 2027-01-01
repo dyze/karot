@@ -84,4 +84,12 @@ flowchart LR
 
 ## Déploiement
 
-Un service systemd derrière Caddy. Les étapes sont dans le [README](../README.md#installer-sur-un-serveur-avec-caddy).
+Un service systemd derrière Caddy. Un script construit chaque version à part, puis bascule un lien vers elle. Son usage est dans le [README](../README.md#installer-sur-un-serveur-avec-caddy).
+
+| Emplacement | Contenu |
+| --- | --- |
+| `/opt/karot/versions` | Les dernières versions du site, une par dossier |
+| `/opt/karot/actuelle` | Lien vers la version en ligne |
+| `/var/lib/karot` | Données |
+| `/var/backups/karot` | Copies des données, faites avant chaque bascule |
+| `/etc/karot.env` | Configuration et secrets |

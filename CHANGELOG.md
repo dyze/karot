@@ -14,3 +14,4 @@ Format : [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Notification des parents par e-mail et dans le site.
 - Stockage en fichiers JSON avec copie quotidienne.
 - Service systemd et configuration Caddy.
+- Script de déploiement, avec sauvegarde des données et retour en arrière.
