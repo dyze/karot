@@ -4,6 +4,10 @@ Format : [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-02
+
+Première version : le parcours complet, du pointage d'une mission à la remise à zéro du compteur.
+
 ### Added
 
 - Comptes parents et enfants, avec installation protégée par un code.
